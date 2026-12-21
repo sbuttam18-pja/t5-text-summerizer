@@ -74,3 +74,13 @@ async def home(request: Request):
         name="index.html",
         context={}
     )
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://textsummerizer.netlify.app"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
